@@ -1,0 +1,6 @@
+{
+  "name": "SAMFUND PHONE GUARD",
+  "description": "Official Android device protection and recovery app by SAMFUND GADGETS with consent-based GPS location tools, device-owner verification, recovery alerts, and stolen-phone reporting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

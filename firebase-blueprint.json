@@ -1,0 +1,162 @@
+{
+  "databaseId": "ai-studio-android-phonegua-811a4dcb-2183-4054-9109-a98b66e611b7",
+  "entities": {
+    "UserProfileDoc": {
+      "description": "Authenticated Phone Guard owner profile metadata.",
+      "properties": {
+        "ownerUid": { "type": "string", "description": "Firebase Auth UID of the account owner." },
+        "displayName": { "type": "string", "description": "Owner display name." },
+        "email": { "type": "string", "description": "Owner email from Google Sign-In." },
+        "phoneNumber": { "type": "string", "description": "Optional owner recovery phone number." },
+        "emergencyContact": { "type": "string", "description": "Optional emergency contact label or number." },
+        "alertsEnabled": { "type": "boolean", "description": "Optional synced alerts toggle." },
+        "historyRecordingEnabled": { "type": "boolean", "description": "Optional synced location history toggle." },
+        "lowBatteryAlertsEnabled": { "type": "boolean", "description": "Optional synced low-battery alert toggle." },
+        "locationConsentAccepted": { "type": "boolean", "description": "Optional synced foreground location consent state." },
+        "alarmSoundId": { "type": "string", "description": "Optional selected alarm sound ID (never local custom content:// URI)." },
+        "cloudSyncConsentEnabled": { "type": "boolean", "description": "Explicit user consent for syncing settings and history to Firestore." },
+        "createdAt": { "type": "timestamp", "description": "Server creation timestamp." },
+        "updatedAt": { "type": "timestamp", "description": "Server update timestamp." }
+      },
+      "required": ["ownerUid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "CloudDevice": {
+      "description": "Registered physical Android phone linked to an owner account with explicit consent-based GPS sharing.",
+      "properties": {
+        "deviceId": { "type": "string", "description": "Persistent unique device UUID generated per install." },
+        "ownerUid": { "type": "string", "description": "Firebase Auth UID of the controller/owner account." },
+        "pairedDeviceUid": { "type": "string", "description": "Firebase Auth UID signed in on the physical phone." },
+        "name": { "type": "string", "description": "User-assigned device label." },
+        "model": { "type": "string", "description": "Build.MODEL of the physical phone." },
+        "manufacturer": { "type": "string", "description": "Build.MANUFACTURER of the physical phone." },
+        "androidVersion": { "type": "string", "description": "Android OS release label." },
+        "imeiLastFour": { "type": "string", "description": "Optional user-entered last 4 digits of IMEI for reference." },
+        "status": { "type": "string", "enum": ["ONLINE", "OFFLINE", "STOLEN", "LOW_BATTERY"] },
+        "batteryPercent": { "type": "integer", "description": "Battery percentage (-1 if unavailable, 0..100)." },
+        "charging": { "type": "boolean", "description": "Whether the device is currently charging." },
+        "networkType": { "type": "string", "description": "Active connectivity transport label." },
+        "latitude": { "type": "number", "description": "Real GPS latitude (-90..90)." },
+        "longitude": { "type": "number", "description": "Real GPS longitude (-180..180)." },
+        "accuracyMeters": { "type": "number", "description": "Reported horizontal GPS accuracy in meters." },
+        "hasRealGpsFix": { "type": "boolean", "description": "True only when coordinates came from Android location hardware." },
+        "locationSourceLabel": { "type": "string", "description": "Provider or status explanation." },
+        "addressLabel": { "type": "string", "description": "Status or source label (no fabricated addresses)." },
+        "areaLabel": { "type": "string", "description": "Sensor accuracy summary." },
+        "locationSharingConsent": { "type": "boolean", "description": "Explicit consent granted by the user on the physical phone." },
+        "consentUpdatedAt": { "type": "timestamp", "description": "Optional server timestamp of last consent change." },
+        "pairingCode": { "type": "string", "description": "One-time pairing session code used when linked." },
+        "locked": { "type": "boolean", "description": "Controller-requested lock state." },
+        "ringing": { "type": "boolean", "description": "Controller-requested alert chime state." },
+        "pingRequestNonce": { "type": "string", "description": "Unique request token written by controller to ask for a fresh GPS fix." },
+        "pingRequestedAt": { "type": "timestamp", "description": "Optional server timestamp of latest GPS request." },
+        "lastRespondedNonce": { "type": "string", "description": "Most recent pingRequestNonce processed by the physical phone." },
+        "lastLocationUpdatedAt": { "type": "timestamp", "description": "Optional server timestamp when last real GPS fix was published." },
+        "lastSeenAt": { "type": "timestamp", "description": "Server timestamp of latest heartbeat or GPS check-in." },
+        "createdAt": { "type": "timestamp", "description": "Immutable server creation timestamp." },
+        "updatedAt": { "type": "timestamp", "description": "Server update timestamp." }
+      },
+      "required": [
+        "deviceId",
+        "ownerUid",
+        "pairedDeviceUid",
+        "name",
+        "model",
+        "manufacturer",
+        "androidVersion",
+        "imeiLastFour",
+        "status",
+        "batteryPercent",
+        "charging",
+        "networkType",
+        "latitude",
+        "longitude",
+        "accuracyMeters",
+        "hasRealGpsFix",
+        "locationSourceLabel",
+        "addressLabel",
+        "areaLabel",
+        "locationSharingConsent",
+        "pairingCode",
+        "locked",
+        "ringing",
+        "pingRequestNonce",
+        "lastRespondedNonce",
+        "lastSeenAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CloudLocationPoint": {
+      "description": "Real hardware GPS history point uploaded with consent.",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "deviceId": { "type": "string" },
+        "pairedDeviceUid": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "accuracyMeters": { "type": "number" },
+        "batteryPercent": { "type": "integer" },
+        "source": { "type": "string" },
+        "timestampMillis": { "type": "integer" },
+        "createdAt": { "type": "timestamp" }
+      },
+      "required": [
+        "ownerUid",
+        "deviceId",
+        "pairedDeviceUid",
+        "latitude",
+        "longitude",
+        "accuracyMeters",
+        "batteryPercent",
+        "source",
+        "timestampMillis",
+        "createdAt"
+      ]
+    },
+    "PairingSession": {
+      "description": "Time-bounded single-use pairing code / QR session linking a second phone to a controller account.",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "controllerDeviceId": { "type": "string" },
+        "controllerLabel": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "CLAIMED", "CANCELLED"] },
+        "pairedDeviceId": { "type": "string" },
+        "pairedDeviceUid": { "type": "string" },
+        "pairedDeviceName": { "type": "string" },
+        "expiresAt": { "type": "timestamp" },
+        "createdAt": { "type": "timestamp" },
+        "updatedAt": { "type": "timestamp" }
+      },
+      "required": [
+        "ownerUid",
+        "controllerDeviceId",
+        "controllerLabel",
+        "status",
+        "pairedDeviceId",
+        "pairedDeviceUid",
+        "pairedDeviceName",
+        "expiresAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfileDoc" },
+      "description": "Authenticated owner profile document."
+    },
+    "/users/{userId}/devices/{deviceId}": {
+      "schema": { "$ref": "#/entities/CloudDevice" },
+      "description": "Devices registered under an owner account."
+    },
+    "/users/{userId}/devices/{deviceId}/history/{pointId}": {
+      "schema": { "$ref": "#/entities/CloudLocationPoint" },
+      "description": "Real GPS history entries uploaded by a consented device."
+    },
+    "/pairing_sessions/{code}": {
+      "schema": { "$ref": "#/entities/PairingSession" },
+      "description": "Short-lived pairing sessions keyed by alphanumeric code encoded in QR."
+    }
+  }
+}

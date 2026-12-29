@@ -1,0 +1,434 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_-]+$');
+    }
+
+    function isValidPairingCode(code) {
+      return code is string && code.size() >= 8 && code.size() <= 20 && code.matches('^[A-Z0-9]+$');
+    }
+
+    function isValidString(data, field, minLen, maxLen) {
+      return field in data && data[field] is string && data[field].size() >= minLen && data[field].size() <= maxLen;
+    }
+
+    function isValidOptionalTimestamp(data, field) {
+      return !(field in data) || (data[field] is timestamp && data[field] <= request.time);
+    }
+
+    function isValidDeviceStatus(status) {
+      return status in ['ONLINE', 'OFFLINE', 'STOLEN', 'LOW_BATTERY'];
+    }
+
+    function isValidPairingStatus(status) {
+      return status in ['PENDING', 'CLAIMED', 'CANCELLED'];
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['ownerUid', 'displayName', 'email', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'ownerUid',
+          'displayName',
+          'email',
+          'phoneNumber',
+          'emergencyContact',
+          'alertsEnabled',
+          'historyRecordingEnabled',
+          'lowBatteryAlertsEnabled',
+          'locationConsentAccepted',
+          'alarmSoundId',
+          'cloudSyncConsentEnabled',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.ownerUid == userId
+        && isValidString(data, 'displayName', 0, 100)
+        && isValidString(data, 'email', 0, 160)
+        && (!('phoneNumber' in data) || isValidString(data, 'phoneNumber', 0, 40))
+        && (!('emergencyContact' in data) || isValidString(data, 'emergencyContact', 0, 80))
+        && (!('alertsEnabled' in data) || data.alertsEnabled is bool)
+        && (!('historyRecordingEnabled' in data) || data.historyRecordingEnabled is bool)
+        && (!('lowBatteryAlertsEnabled' in data) || data.lowBatteryAlertsEnabled is bool)
+        && (!('locationConsentAccepted' in data) || data.locationConsentAccepted is bool)
+        && (!('alarmSoundId' in data) || isValidString(data, 'alarmSoundId', 0, 40))
+        && (!('cloudSyncConsentEnabled' in data) || data.cloudSyncConsentEnabled is bool)
+        && data.createdAt is timestamp && data.createdAt <= request.time
+        && data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function allowedDeviceKeys() {
+      return [
+        'deviceId',
+        'ownerUid',
+        'pairedDeviceUid',
+        'name',
+        'model',
+        'manufacturer',
+        'androidVersion',
+        'imeiLastFour',
+        'status',
+        'batteryPercent',
+        'charging',
+        'networkType',
+        'latitude',
+        'longitude',
+        'accuracyMeters',
+        'hasRealGpsFix',
+        'locationSourceLabel',
+        'addressLabel',
+        'areaLabel',
+        'locationSharingConsent',
+        'consentUpdatedAt',
+        'pairingCode',
+        'locked',
+        'ringing',
+        'pingRequestNonce',
+        'pingRequestedAt',
+        'lastRespondedNonce',
+        'ringCommandNonce',
+        'ringCommandAction',
+        'ringCommandStatus',
+        'ringCommandMessage',
+        'lastRingRespondedNonce',
+        'lastLocationUpdatedAt',
+        'lastSeenAt',
+        'createdAt',
+        'updatedAt'
+      ];
+    }
+
+    function requiredDeviceKeys() {
+      return [
+        'deviceId',
+        'ownerUid',
+        'pairedDeviceUid',
+        'name',
+        'model',
+        'manufacturer',
+        'androidVersion',
+        'imeiLastFour',
+        'status',
+        'batteryPercent',
+        'charging',
+        'networkType',
+        'latitude',
+        'longitude',
+        'accuracyMeters',
+        'hasRealGpsFix',
+        'locationSourceLabel',
+        'addressLabel',
+        'areaLabel',
+        'locationSharingConsent',
+        'pairingCode',
+        'locked',
+        'ringing',
+        'pingRequestNonce',
+        'lastRespondedNonce',
+        'lastSeenAt',
+        'createdAt',
+        'updatedAt'
+      ];
+    }
+
+    function isValidDeviceFields(data, userId, deviceId) {
+      return data.keys().hasAll(requiredDeviceKeys())
+        && data.keys().hasOnly(allowedDeviceKeys())
+        && data.ownerUid == userId
+        && data.deviceId == deviceId
+        && isValidId(data.deviceId)
+        && isValidString(data, 'pairedDeviceUid', 1, 128)
+        && isValidString(data, 'name', 1, 80)
+        && isValidString(data, 'model', 1, 80)
+        && isValidString(data, 'manufacturer', 1, 60)
+        && isValidString(data, 'androidVersion', 1, 40)
+        && isValidString(data, 'imeiLastFour', 0, 4)
+        && isValidDeviceStatus(data.status)
+        && data.batteryPercent is int && data.batteryPercent >= -1 && data.batteryPercent <= 100
+        && data.charging is bool
+        && isValidString(data, 'networkType', 1, 40)
+        && data.latitude is number && data.latitude >= -90 && data.latitude <= 90
+        && data.longitude is number && data.longitude >= -180 && data.longitude <= 180
+        && data.accuracyMeters is number && data.accuracyMeters >= 0 && data.accuracyMeters <= 100000
+        && data.hasRealGpsFix is bool
+        && (!data.hasRealGpsFix || !(data.latitude == 0 && data.longitude == 0))
+        && isValidString(data, 'locationSourceLabel', 0, 120)
+        && isValidString(data, 'addressLabel', 0, 120)
+        && isValidString(data, 'areaLabel', 0, 120)
+        && data.locationSharingConsent is bool
+        && isValidOptionalTimestamp(data, 'consentUpdatedAt')
+        && isValidString(data, 'pairingCode', 0, 24)
+        && data.locked is bool
+        && data.ringing is bool
+        && isValidString(data, 'pingRequestNonce', 0, 64)
+        && isValidOptionalTimestamp(data, 'pingRequestedAt')
+        && isValidString(data, 'lastRespondedNonce', 0, 64)
+        && (!('ringCommandNonce' in data) || isValidString(data, 'ringCommandNonce', 0, 64))
+        && (!('ringCommandAction' in data) || (data.ringCommandAction is string && data.ringCommandAction in ['', 'START', 'STOP']))
+        && (!('ringCommandStatus' in data) || (data.ringCommandStatus is string && data.ringCommandStatus in ['', 'PENDING', 'PLAYING', 'EMULATOR_PREVIEW', 'STOPPED', 'FAILED']))
+        && (!('ringCommandMessage' in data) || isValidString(data, 'ringCommandMessage', 0, 160))
+        && (!('lastRingRespondedNonce' in data) || isValidString(data, 'lastRingRespondedNonce', 0, 64))
+        && isValidOptionalTimestamp(data, 'lastLocationUpdatedAt')
+        && data.lastSeenAt is timestamp && data.lastSeenAt <= request.time
+        && data.createdAt is timestamp && data.createdAt <= request.time
+        && data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidPairingSession(data) {
+      return data.keys().hasAll([
+          'ownerUid',
+          'controllerDeviceId',
+          'controllerLabel',
+          'status',
+          'pairedDeviceId',
+          'pairedDeviceUid',
+          'pairedDeviceName',
+          'expiresAt',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerUid',
+          'controllerDeviceId',
+          'controllerLabel',
+          'status',
+          'pairedDeviceId',
+          'pairedDeviceUid',
+          'pairedDeviceName',
+          'expiresAt',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidString(data, 'ownerUid', 1, 128)
+        && isValidId(data.controllerDeviceId)
+        && isValidString(data, 'controllerLabel', 1, 80)
+        && isValidPairingStatus(data.status)
+        && isValidString(data, 'pairedDeviceId', 0, 128)
+        && isValidString(data, 'pairedDeviceUid', 0, 128)
+        && isValidString(data, 'pairedDeviceName', 0, 80)
+        && data.expiresAt is timestamp
+        && data.createdAt is timestamp && data.createdAt <= request.time
+        && data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidHistoryPoint(data, userId, deviceId) {
+      return data.keys().hasAll([
+          'ownerUid',
+          'deviceId',
+          'pairedDeviceUid',
+          'latitude',
+          'longitude',
+          'accuracyMeters',
+          'batteryPercent',
+          'source',
+          'timestampMillis',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerUid',
+          'deviceId',
+          'pairedDeviceUid',
+          'latitude',
+          'longitude',
+          'accuracyMeters',
+          'batteryPercent',
+          'source',
+          'timestampMillis',
+          'createdAt'
+        ])
+        && data.ownerUid == userId
+        && data.deviceId == deviceId
+        && data.pairedDeviceUid == request.auth.uid
+        && data.latitude is number && data.latitude >= -90 && data.latitude <= 90
+        && data.longitude is number && data.longitude >= -180 && data.longitude <= 180
+        && !(data.latitude == 0 && data.longitude == 0)
+        && data.accuracyMeters is number && data.accuracyMeters >= 0 && data.accuracyMeters <= 100000
+        && data.batteryPercent is int && data.batteryPercent >= -1 && data.batteryPercent <= 100
+        && isValidString(data, 'source', 1, 100)
+        && data.timestampMillis is int && data.timestampMillis > 0
+        && data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId) && isValidUserProfile(request.resource.data, userId);
+      allow update: if isOwner(userId)
+        && isValidUserProfile(request.resource.data, userId)
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'displayName',
+          'email',
+          'phoneNumber',
+          'emergencyContact',
+          'alertsEnabled',
+          'historyRecordingEnabled',
+          'lowBatteryAlertsEnabled',
+          'locationConsentAccepted',
+          'alarmSoundId',
+          'cloudSyncConsentEnabled',
+          'updatedAt'
+        ]);
+      allow delete: if isOwner(userId);
+
+      match /devices/{deviceId} {
+        allow get: if isSignedIn() && isValidId(deviceId) && (
+          request.auth.uid == userId ||
+          request.auth.uid == resource.data.pairedDeviceUid
+        );
+        allow list: if isOwner(userId);
+
+        // Create: either owner registers their own device, OR a second phone redeems a valid PENDING pairing session in a WriteBatch with explicit consent.
+        allow create: if isSignedIn() && isValidId(deviceId)
+          && isValidDeviceFields(request.resource.data, userId, deviceId)
+          && request.resource.data.pairedDeviceUid == request.auth.uid
+          && (
+            (request.auth.uid == userId && request.resource.data.pairingCode == 'LOCAL')
+            || (
+              isValidPairingCode(request.resource.data.pairingCode)
+              && request.resource.data.locationSharingConsent == true
+              && exists(/databases/$(database)/documents/pairing_sessions/$(request.resource.data.pairingCode))
+              && get(/databases/$(database)/documents/pairing_sessions/$(request.resource.data.pairingCode)).data.ownerUid == userId
+              && get(/databases/$(database)/documents/pairing_sessions/$(request.resource.data.pairingCode)).data.status == 'PENDING'
+              && get(/databases/$(database)/documents/pairing_sessions/$(request.resource.data.pairingCode)).data.expiresAt > request.time
+              && getAfter(/databases/$(database)/documents/pairing_sessions/$(request.resource.data.pairingCode)).data.status == 'CLAIMED'
+              && getAfter(/databases/$(database)/documents/pairing_sessions/$(request.resource.data.pairingCode)).data.pairedDeviceUid == request.auth.uid
+              && getAfter(/databases/$(database)/documents/pairing_sessions/$(request.resource.data.pairingCode)).data.pairedDeviceId == deviceId
+            )
+          );
+
+        allow update: if isSignedIn() && isValidId(deviceId)
+          && request.resource.data.ownerUid == resource.data.ownerUid
+          && request.resource.data.deviceId == resource.data.deviceId
+          && request.resource.data.pairedDeviceUid == resource.data.pairedDeviceUid
+          && request.resource.data.createdAt == resource.data.createdAt
+          && isValidDeviceStatus(request.resource.data.status)
+          && request.resource.data.batteryPercent is int
+          && request.resource.data.batteryPercent >= -1
+          && request.resource.data.batteryPercent <= 100
+          && request.resource.data.latitude is number
+          && request.resource.data.latitude >= -90 && request.resource.data.latitude <= 90
+          && request.resource.data.longitude is number
+          && request.resource.data.longitude >= -180 && request.resource.data.longitude <= 180
+          && request.resource.data.hasRealGpsFix is bool
+          && (!request.resource.data.hasRealGpsFix || !(request.resource.data.latitude == 0 && request.resource.data.longitude == 0))
+          && request.resource.data.locationSharingConsent is bool
+          && request.resource.data.updatedAt is timestamp && request.resource.data.updatedAt <= request.time
+          && (
+            // Case 1: Controller updating remote control/ping/ring command fields on a paired second phone (cannot spoof consent, GPS, or acknowledgement)
+            (
+              request.auth.uid == userId
+              && request.auth.uid != resource.data.pairedDeviceUid
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                'name', 'locked', 'ringing', 'status', 'pingRequestNonce', 'pingRequestedAt',
+                'ringCommandNonce', 'ringCommandAction', 'ringCommandStatus', 'ringCommandMessage',
+                'updatedAt'
+              ])
+            )
+            // Case 2: Physical device (same account or paired second phone) publishing consent, real telemetry & verified alarm outcomes
+            || (
+              request.auth.uid == resource.data.pairedDeviceUid
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                'name', 'model', 'manufacturer', 'androidVersion', 'status',
+                'batteryPercent', 'charging', 'networkType',
+                'latitude', 'longitude', 'accuracyMeters', 'hasRealGpsFix',
+                'locationSourceLabel', 'addressLabel', 'areaLabel',
+                'locationSharingConsent', 'consentUpdatedAt',
+                'locked', 'ringing', 'pingRequestNonce', 'pingRequestedAt',
+                'ringCommandNonce', 'ringCommandAction', 'ringCommandStatus', 'ringCommandMessage', 'lastRingRespondedNonce',
+                'lastRespondedNonce', 'lastLocationUpdatedAt', 'lastSeenAt', 'updatedAt'
+              ])
+              && (
+                request.auth.uid == userId
+                || !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+                  'pingRequestNonce', 'pingRequestedAt', 'ringCommandNonce', 'ringCommandAction'
+                ])
+              )
+              && (
+                !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+                  'latitude', 'longitude', 'accuracyMeters', 'hasRealGpsFix', 'lastLocationUpdatedAt'
+                ])
+                || request.resource.data.locationSharingConsent == true
+                || (
+                  request.resource.data.locationSharingConsent == false
+                  && request.resource.data.hasRealGpsFix == false
+                  && request.resource.data.latitude == 0
+                  && request.resource.data.longitude == 0
+                )
+              )
+            )
+          );
+
+        allow delete: if isOwner(userId);
+
+        match /history/{pointId} {
+          allow get, list, delete: if isOwner(userId);
+          allow create: if isSignedIn() && isValidId(deviceId) && isValidId(pointId)
+            && isValidHistoryPoint(request.resource.data, userId, deviceId)
+            && exists(/databases/$(database)/documents/users/$(userId)/devices/$(deviceId))
+            && get(/databases/$(database)/documents/users/$(userId)/devices/$(deviceId)).data.pairedDeviceUid == request.auth.uid
+            && get(/databases/$(database)/documents/users/$(userId)/devices/$(deviceId)).data.locationSharingConsent == true;
+          allow update: if false;
+        }
+      }
+    }
+
+    match /pairing_sessions/{code} {
+      // Disallow listing so no user can enumerate pairing codes belonging to others.
+      allow list: if false;
+      allow get: if isSignedIn() && isValidPairingCode(code);
+      allow create: if isSignedIn() && isValidPairingCode(code)
+        && isValidPairingSession(request.resource.data)
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.status == 'PENDING'
+        && request.resource.data.pairedDeviceId == ''
+        && request.resource.data.pairedDeviceUid == ''
+        && request.resource.data.pairedDeviceName == ''
+        && request.resource.data.expiresAt > request.time;
+      allow update: if isSignedIn() && isValidPairingCode(code)
+        && isValidPairingSession(request.resource.data)
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.controllerDeviceId == resource.data.controllerDeviceId
+        && request.resource.data.controllerLabel == resource.data.controllerLabel
+        && request.resource.data.expiresAt == resource.data.expiresAt
+        && request.resource.data.createdAt == resource.data.createdAt
+        && (
+          // Owner cancels an active pairing session
+          (
+            request.auth.uid == resource.data.ownerUid
+            && resource.data.status == 'PENDING'
+            && request.resource.data.status == 'CANCELLED'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+          )
+          // Second phone claims an unexpired PENDING session once
+          || (
+            resource.data.status == 'PENDING'
+            && resource.data.expiresAt > request.time
+            && request.resource.data.status == 'CLAIMED'
+            && request.resource.data.pairedDeviceUid == request.auth.uid
+            && isValidId(request.resource.data.pairedDeviceId)
+            && request.resource.data.pairedDeviceName.size() >= 1
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'status', 'pairedDeviceId', 'pairedDeviceUid', 'pairedDeviceName', 'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isSignedIn() && isValidPairingCode(code) && resource.data.ownerUid == request.auth.uid;
+    }
+  }
+}

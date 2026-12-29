@@ -1,0 +1,14 @@
+{
+  "name": "samfund-phone-guard-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SAMFUND PHONE GUARD progressive web application and API server by SAMFUND GADGETS.",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/server.test.js"
+  }
+}

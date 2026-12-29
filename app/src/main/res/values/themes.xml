@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.PhoneGuard" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#061326</item>
+        <item name="android:statusBarColor">#061326</item>
+        <item name="android:navigationBarColor">#061326</item>
+    </style>
+</resources>

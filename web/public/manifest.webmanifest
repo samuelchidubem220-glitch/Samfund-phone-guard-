@@ -1,0 +1,33 @@
+{
+  "name": "SAMFUND PHONE GUARD",
+  "short_name": "SAMFUND Guard",
+  "description": "Official device protection, consent-based live GPS tracking, Google Maps integration, and recovery console by SAMFUND GADGETS.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0A1628",
+  "background_color": "#07111F",
+  "lang": "en",
+  "categories": ["security", "utilities"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

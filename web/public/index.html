@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0A1628" />
+  <meta name="description" content="SAMFUND PHONE GUARD by SAMFUND GADGETS — Consent-based device protection, live browser GPS location, Google Maps integration, WhatsApp sharing, and owner-verified recovery." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SAMFUND Guard" />
+  <title>SAMFUND PHONE GUARD — Device Protection by SAMFUND GADGETS</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Splash / Boot Screen -->
+  <div id="splash-screen" class="splash" aria-live="polite">
+    <div class="splash-card">
+      <div class="logo-badge logo-badge--lg">
+        <img src="/assets/logo-samfund.png" alt="SAMFUND GADGETS official logo" />
+      </div>
+      <div class="splash-title">SAMFUND PHONE GUARD</div>
+      <div class="splash-sub">by SAMFUND GADGETS</div>
+      <div class="spinner" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Public Landing View -->
+  <div id="landing-view" class="view hidden">
+    <header class="landing-nav">
+      <div class="container landing-nav__inner">
+        <a href="#top" class="brand-lockup">
+          <span class="logo-badge logo-badge--sm">
+            <img src="/assets/logo-samfund.png" alt="SAMFUND GADGETS logo" />
+          </span>
+          <span class="brand-lockup__text">
+            <strong>SAMFUND PHONE GUARD</strong>
+            <small>SAMFUND GADGETS</small>
+          </span>
+        </a>
+        <nav class="landing-nav__links" aria-label="Landing navigation">
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#privacy">Privacy &amp; Trust</a>
+        </nav>
+        <div class="landing-nav__actions">
+          <button id="landing-install-btn" class="btn btn--ghost hidden" type="button">Install App</button>
+          <button id="landing-login-btn" class="btn btn--outline" type="button">Sign In</button>
+          <button id="landing-register-btn" class="btn btn--primary" type="button">Get Started</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container hero__grid">
+          <div class="hero__content">
+            <span class="eyebrow">Consent-Based Device Protection</span>
+            <h1>Protect Every Phone You Own With Verified Control</h1>
+            <p class="hero__lead">
+              <strong>SAMFUND PHONE GUARD</strong> helps you register authorized devices, capture real GPS locations with explicit permission, open coordinates in Google Maps, share emergency updates on WhatsApp, and gate sensitive recovery actions behind your private Owner PIN.
+            </p>
+            <div class="hero__cta">
+              <button id="hero-start-btn" class="btn btn--primary btn--lg" type="button">Create Protected Account</button>
+              <button id="hero-signin-btn" class="btn btn--outline btn--lg" type="button">Owner Sign In</button>
+            </div>
+            <div class="hero__trust">
+              <span>HTTPS Secured</span>
+              <span>Real GPS Only</span>
+              <span>No Sample or Fake Data</span>
+              <span>PWA Home-Screen Ready</span>
+            </div>
+          </div>
+          <div class="hero__media">
+            <div class="hero-visual">
+              <img src="/assets/onboarding-shield.jpg" alt="SAMFUND PHONE GUARD protection shield visual" class="hero-visual__bg" />
+              <div class="hero-visual__overlay">
+                <div class="logo-badge logo-badge--md">
+                  <img src="/assets/logo-samfund.png" alt="SAMFUND GADGETS emblem" />
+                </div>
+                <h3>Live GPS &amp; Owner PIN Protection</h3>
+                <p>Locations appear only after real browser permission is granted — never simulated or fabricated.</p>
+                <div class="hero-pill-row">
+                  <span class="pill pill--emerald">Google Maps</span>
+                  <span class="pill pill--white">WhatsApp Share</span>
+                  <span class="pill pill--sky">Device Pairing</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Security Suite</span>
+            <h2>Built for Real Devices, Real People, Real Transparency</h2>
+            <p>Everything you need to safeguard phones and manage recovery from desktop or mobile.</p>
+          </div>
+          <div class="feature-grid">
+            <article class="card feature-card">
+              <div class="feature-icon">GPS</div>
+              <h3>Real Browser GPS</h3>
+              <p>Requests explicit location permission from the device owner and stores real latitude, longitude, accuracy, and exact timestamps.</p>
+            </article>
+            <article class="card feature-card">
+              <div class="feature-icon">MAP</div>
+              <h3>Google Maps Integration</h3>
+              <p>View verified locations inside an embedded Google Map or launch Google Maps navigation in a single tap.</p>
+            </article>
+            <article class="card feature-card">
+              <div class="feature-icon">WA</div>
+              <h3>WhatsApp Location Sharing</h3>
+              <p>Send verified coordinates, accuracy, status, and direct Google Maps links straight to emergency contacts via WhatsApp.</p>
+            </article>
+            <article class="card feature-card">
+              <div class="feature-icon">PIN</div>
+              <h3>Owner PIN Verification</h3>
+              <p>Lock requests, stolen reports, history clearing, and device removal require your private server-verified 4-digit Owner PIN.</p>
+            </article>
+            <article class="card feature-card">
+              <div class="feature-icon">KEY</div>
+              <h3>Authorized Pairing Codes</h3>
+              <p>Generate single-use expiring pairing codes (<code>SF-XXXX-XXXX</code>) requiring explicit consent before a second device connects.</p>
+            </article>
+            <article class="card feature-card">
+              <div class="feature-icon">PWA</div>
+              <h3>Install on Your Phone</h3>
+              <p>Valid web manifest, company logo launcher icon, service worker caching, and standalone mobile display support.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="how-it-works" class="section section--alt">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">3 Simple Steps</span>
+            <h2>How SAMFUND PHONE GUARD Works</h2>
+          </div>
+          <div class="steps-grid">
+            <div class="card step-card">
+              <span class="step-num">01</span>
+              <h3>Create Your Account &amp; PIN</h3>
+              <p>Register with your email, strong password, and a private 4-digit Owner PIN. There is no default demo PIN.</p>
+            </div>
+            <div class="card step-card">
+              <span class="step-num">02</span>
+              <h3>Register or Pair Devices</h3>
+              <p>Add your current browser or pair another device using a single-use consent code. Each device receives a unique <code>SFG-</code> ID.</p>
+            </div>
+            <div class="card step-card">
+              <span class="step-num">03</span>
+              <h3>Verify, Map &amp; Share</h3>
+              <p>Grant GPS permission to capture real coordinates, inspect history and alerts, open Google Maps, or share via WhatsApp.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="privacy" class="section">
+        <div class="container">
+          <div class="card honesty-panel">
+            <div>
+              <span class="eyebrow">Honest Security Guarantee</span>
+              <h2>Zero Fake Locations. Zero Covert Tracking.</h2>
+              <p>SAMFUND PHONE GUARD never displays sample devices, simulated GPS fixes, or offline guesses as live status. A phone can only capture a new GPS position while powered on, online, and permitted by its owner.</p>
+            </div>
+            <button id="privacy-start-btn" class="btn btn--primary btn--lg" type="button">Launch Security Console</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div class="brand-lockup">
+          <span class="logo-badge logo-badge--xs">
+            <img src="/assets/logo-samfund.png" alt="SAMFUND GADGETS logo" />
+          </span>
+          <span class="brand-lockup__text">
+            <strong>SAMFUND PHONE GUARD</strong>
+            <small>Owned &amp; Operated by SAMFUND GADGETS</small>
+          </span>
+        </div>
+        <p class="footer__note">Web PWA Version · Secure HTTPS Recommended · Native Android App Preserved Separately</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Auth View -->
+  <div id="auth-view" class="view auth-screen hidden">
+    <div class="auth-shell">
+      <button id="auth-back-landing" class="btn btn--ghost btn--sm" type="button">&larr; Back to Landing Page</button>
+      <div class="card auth-card">
+        <div class="auth-card__brand">
+          <div class="logo-badge logo-badge--md">
+            <img src="/assets/logo-samfund.png" alt="SAMFUND GADGETS official logo" />
+          </div>
+          <h1>SAMFUND PHONE GUARD</h1>
+          <p>Owned by <strong>SAMFUND GADGETS</strong></p>
+        </div>
+
+        <div class="segmented" role="tablist" aria-label="Authentication mode">
+          <button id="tab-login" class="segmented__btn active" type="button" role="tab" aria-selected="true">Sign In</button>
+          <button id="tab-register" class="segmented__btn" type="button" role="tab" aria-selected="false">Create Account</button>
+        </div>
+
+        <form id="auth-form" class="form" novalidate>
+          <div id="register-fields" class="hidden">
+            <label class="field">
+              <span>Full Name *</span>
+              <input id="auth-name" type="text" autocomplete="name" placeholder="Your full name" />
+            </label>
+            <label class="field">
+              <span>Phone Number</span>
+              <input id="auth-phone" type="tel" autocomplete="tel" placeholder="+234 ..." />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Email Address *</span>
+            <input id="auth-email" type="email" autocomplete="email" placeholder="you@example.com" required />
+          </label>
+
+          <label class="field">
+            <span>Password *</span>
+            <input id="auth-password" type="password" autocomplete="current-password" placeholder="Minimum 8 characters" required />
+          </label>
+
+          <div id="register-pin-wrap" class="hidden">
+            <label class="field">
+              <span>Private 4-Digit Owner PIN *</span>
+              <input id="auth-pin" type="password" inputmode="numeric" maxlength="4" placeholder="Choose 4 digits" />
+              <small class="hint">Used to verify lock requests, stolen reports, clearing history, and removing devices. No default PIN exists.</small>
+            </label>
+          </div>
+
+          <div id="auth-error" class="alert-box alert-box--error hidden" role="alert"></div>
+
+          <button id="auth-submit-btn" class="btn btn--primary btn--block btn--lg" type="submit">Sign In</button>
+        </form>
+
+        <p class="auth-footnote">
+          Passwords and Owner PINs are securely salted and hashed on the backend server. Sessions remain in memory only and never leak into browser local storage.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Authenticated Responsive App Shell -->
+  <div id="app-view" class="app-shell hidden">
+    <!-- Desktop Sidebar Rail -->
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="sidebar__brand">
+        <span class="logo-badge logo-badge--sm">
+          <img src="/assets/logo-samfund.png" alt="SAMFUND GADGETS logo" />
+        </span>
+        <div>
+          <strong>SAMFUND GUARD</strong>
+          <small>SAMFUND GADGETS</small>
+        </div>
+      </div>
+
+      <nav class="sidebar__nav">
+        <button class="nav-btn active" data-route="dashboard" type="button">Dashboard</button>
+        <button class="nav-btn" data-route="locate" type="button">Locate &amp; Maps</button>
+        <button class="nav-btn" data-route="devices" type="button">Devices &amp; Pairing</button>
+        <button class="nav-btn" data-route="history" type="button">Location History</button>
+        <button class="nav-btn" data-route="alerts" type="button">Alerts <span id="sidebar-alert-badge" class="badge hidden">0</span></button>
+        <button class="nav-btn" data-route="profile" type="button">Profile &amp; Security</button>
+      </nav>
+
+      <div class="sidebar__footer">
+        <button id="sidebar-install-btn" class="btn btn--outline btn--sm btn--block hidden" type="button">Install PWA</button>
+        <button id="sidebar-logout-btn" class="btn btn--ghost btn--sm btn--block" type="button">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="app-topbar__brand">
+          <span class="logo-badge logo-badge--xs">
+            <img src="/assets/logo-samfund.png" alt="SAMFUND GADGETS logo" />
+          </span>
+          <div>
+            <strong id="topbar-title">Dashboard</strong>
+            <small id="topbar-user">SAMFUND PHONE GUARD</small>
+          </div>
+        </div>
+        <div class="app-topbar__actions">
+          <span id="connection-pill" class="pill pill--emerald">Online</span>
+          <button id="topbar-install-btn" class="btn btn--outline btn--sm hidden" type="button">Install</button>
+        </div>
+      </header>
+
+      <main class="app-content" id="main-content">
+        <!-- Dashboard Section -->
+        <section id="route-dashboard" class="page">
+          <div class="hero-banner">
+            <img src="/assets/security-hero.jpg" alt="" class="hero-banner__bg" />
+            <div class="hero-banner__inner">
+              <div>
+                <span class="eyebrow">Protection Status</span>
+                <h2 id="dash-status-heading">Ready to Protect</h2>
+                <p id="dash-status-sub">0 registered devices · Real GPS verification required</p>
+                <div class="hero-banner__cta">
+                  <button class="btn btn--primary" data-goto="locate" type="button">Locate Device</button>
+                  <button class="btn btn--outline" data-goto="devices" type="button">Register / Pair</button>
+                </div>
+              </div>
+              <div class="score-ring">
+                <strong id="dash-score">--</strong>
+                <span>SCORE</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="card stat-card">
+              <small>Registered Devices</small>
+              <strong id="stat-devices">0</strong>
+            </div>
+            <div class="card stat-card">
+              <small>Verified GPS Fixes</small>
+              <strong id="stat-located">0</strong>
+            </div>
+            <div class="card stat-card">
+              <small>Unread Alerts</small>
+              <strong id="stat-alerts">0</strong>
+            </div>
+            <div class="card stat-card">
+              <small>Owner PIN</small>
+              <strong id="stat-pin">Active</strong>
+            </div>
+          </div>
+
+          <div class="section-row">
+            <h3>Your Registered Devices</h3>
+            <button class="btn btn--sm btn--outline" data-goto="devices" type="button">+ Add Device</button>
+          </div>
+          <div id="dashboard-devices-list" class="device-grid"></div>
+
+          <div class="section-row">
+            <h3>Recent Security Alerts</h3>
+            <button class="btn btn--sm btn--ghost" data-goto="alerts" type="button">View All</button>
+          </div>
+          <div id="dashboard-alerts-list" class="stack"></div>
+
+          <div class="notice-banner">
+            <strong>Real Status Policy:</strong> SAMFUND PHONE GUARD never shows simulated devices, fake addresses, or sample GPS coordinates. Devices appear <em>Online</em> only after a verified check-in within the last 5 minutes.
+          </div>
+        </section>
+
+        <!-- Locate & Google Maps Section -->
+        <section id="route-locate" class="page hidden">
+          <div class="page-head">
+            <div>
+              <h2>Locate &amp; Google Maps</h2>
+              <p>Capture real browser GPS location with explicit owner permission and share via WhatsApp.</p>
+            </div>
+            <div class="page-head__actions">
+              <select id="locate-device-select" class="select" aria-label="Select device to locate"></select>
+            </div>
+          </div>
+
+          <div id="locate-empty" class="card empty-state hidden">
+            <h3>No Registered Devices Yet</h3>
+            <p>Register this browser or pair an authorized phone before capturing a real GPS fix.</p>
+            <button class="btn btn--primary" data-goto="devices" type="button">Register or Pair Device</button>
+          </div>
+
+          <div id="locate-workspace" class="locate-grid hidden">
+            <div class="card map-card">
+              <div id="map-empty-state" class="map-placeholder">
+                <div class="map-placeholder__icon">GPS</div>
+                <h3>No Verified GPS Fix Yet</h3>
+                <p>Tap <strong>Request Real GPS Location</strong> below and allow location access in your browser.</p>
+              </div>
+              <iframe
+                id="google-maps-frame"
+                class="map-frame hidden"
+                title="Verified device location on Google Maps"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+
+            <div class="card stack">
+              <div class="row-between">
+                <div>
+                  <h3 id="locate-device-name">Device</h3>
+                  <small id="locate-device-meta" class="muted"></small>
+                </div>
+                <span id="locate-status-pill" class="pill pill--amber">AWAITING FIX</span>
+              </div>
+
+              <div class="telemetry-grid">
+                <div class="telemetry-item">
+                  <small>Latitude / Longitude</small>
+                  <strong id="locate-coords">Not acquired yet</strong>
+                </div>
+                <div class="telemetry-item">
+                  <small>Accuracy</small>
+                  <strong id="locate-accuracy">N/A</strong>
+                </div>
+                <div class="telemetry-item">
+                  <small>Last Verified Update</small>
+                  <strong id="locate-updated">Never</strong>
+                </div>
+                <div class="telemetry-item">
+                  <small>Battery (Browser API)</small>
+                  <strong id="locate-battery">Unavailable</strong>
+                </div>
+              </div>
+
+              <div id="locate-error" class="alert-box alert-box--error hidden" role="alert"></div>
+
+              <button id="btn-request-gps" class="btn btn--primary btn--lg btn--block" type="button">
+                Request Real GPS Location
+              </button>
+
+              <div class="action-row">
+                <button id="btn-open-gmaps" class="btn btn--outline" type="button" disabled>Open Google Maps</button>
+                <button id="btn-share-whatsapp" class="btn btn--emerald-soft" type="button" disabled>Share on WhatsApp</button>
+                <button id="btn-copy-coords" class="btn btn--ghost" type="button" disabled>Copy Coords</button>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="action-row">
+                <button id="btn-toggle-lock" class="btn btn--outline" type="button">Flag Lock Request (PIN)</button>
+                <button id="btn-open-stolen" class="btn btn--danger-outline" type="button">Report Stolen (PIN)</button>
+              </div>
+              <p class="hint">
+                Web transparency: browser GPS updates only while this page is open with explicit permission. Browsers cannot run covert background GPS or physically lock a phone's screen — those require a future native device-admin agent.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Devices & Pairing Section -->
+        <section id="route-devices" class="page hidden">
+          <div class="page-head">
+            <div>
+              <h2>Devices &amp; Authorized Pairing</h2>
+              <p>Register this browser or securely link another device using a single-use consent code.</p>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="card stack">
+              <h3>Register This Browser / Device</h3>
+              <p class="muted" id="detected-browser-label">Detecting real browser &amp; OS...</p>
+              <form id="register-device-form" class="form">
+                <label class="field">
+                  <span>Device Nickname *</span>
+                  <input id="reg-dev-name" type="text" placeholder="e.g. Samuel's TECNO Phone" required />
+                </label>
+                <label class="field">
+                  <span>Last 4 Digits of IMEI (Optional)</span>
+                  <input id="reg-dev-imei" type="text" inputmode="numeric" maxlength="4" placeholder="1234" />
+                </label>
+                <label class="checkbox">
+                  <input id="reg-dev-consent" type="checkbox" required />
+                  <span>I explicitly own this device or have authorized permission from its owner to track it.</span>
+                </label>
+                <div id="reg-dev-error" class="alert-box alert-box--error hidden" role="alert"></div>
+                <button class="btn btn--primary btn--block" type="submit">Register This Device</button>
+              </form>
+            </div>
+
+            <div class="card stack">
+              <h3>Multi-Device Consent Pairing</h3>
+              <div class="segmented">
+                <button id="pair-tab-gen" class="segmented__btn active" type="button">Generate Code</button>
+                <button id="pair-tab-join" class="segmented__btn" type="button">Enter Code</button>
+              </div>
+
+              <div id="pair-gen-panel" class="stack">
+                <p class="muted">Create a single-use pairing code valid for 10 minutes. The second device must explicitly confirm consent before linking.</p>
+                <button id="btn-gen-pair-code" class="btn btn--primary" type="button">Generate Pairing Code</button>
+                <div id="active-pair-box" class="pair-code-box hidden">
+                  <small>SINGLE-USE PAIRING CODE</small>
+                  <strong id="active-pair-code">--------</strong>
+                  <span id="active-pair-meta" class="muted"></span>
+                  <div class="action-row">
+                    <button id="btn-copy-pair-code" class="btn btn--outline btn--sm" type="button">Copy Code</button>
+                    <button id="btn-share-pair-wa" class="btn btn--emerald-soft btn--sm" type="button">Send via WhatsApp</button>
+                  </div>
+                </div>
+              </div>
+
+              <form id="pair-join-form" class="form hidden">
+                <label class="field">
+                  <span>Pairing Code *</span>
+                  <input id="pair-code-input" type="text" placeholder="SF-XXXX-XXXX" required />
+                </label>
+                <label class="field">
+                  <span>This Device's Name *</span>
+                  <input id="pair-dev-name" type="text" placeholder="e.g. Second Android Phone" required />
+                </label>
+                <label class="checkbox">
+                  <input id="pair-consent-check" type="checkbox" required />
+                  <span>I give explicit consent to link this device and share GPS only when permitted.</span>
+                </label>
+                <div id="pair-join-error" class="alert-box alert-box--error hidden" role="alert"></div>
+                <button class="btn btn--primary btn--block" type="submit">Connect With Consent</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="section-row">
+            <h3>Managed Devices</h3>
+          </div>
+          <div id="managed-devices-list" class="device-grid"></div>
+        </section>
+
+        <!-- Location History Section -->
+        <section id="route-history" class="page hidden">
+          <div class="page-head">
+            <div>
+              <h2>Verified Location History</h2>
+              <p>Only real browser GPS check-ins captured with explicit owner permission are stored.</p>
+            </div>
+            <button id="btn-clear-history" class="btn btn--danger-outline btn--sm" type="button">Clear History (PIN)</button>
+          </div>
+          <div id="history-list" class="stack"></div>
+        </section>
+
+        <!-- Alerts Section -->
+        <section id="route-alerts" class="page hidden">
+          <div class="page-head">
+            <div>
+              <h2>Security Alerts (In-App Log)</h2>
+              <p>In-app log of account activity, pairing confirmations, lock flags, and low-battery check-ins. Push/SMS/email alerts are not connected yet.</p>
+            </div>
+            <button id="btn-read-all-alerts" class="btn btn--outline btn--sm" type="button">Mark All Read</button>
+          </div>
+          <div id="alerts-list" class="stack"></div>
+        </section>
+
+        <!-- Profile, Emergency Contacts & Security Settings -->
+        <section id="route-profile" class="page hidden">
+          <div class="page-head">
+            <div>
+              <h2>Profile, Emergency Contacts &amp; Security</h2>
+              <p>Manage owner identity, recovery contacts, private Owner PIN, and privacy toggles.</p>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="card stack">
+              <div class="profile-head">
+                <img src="/assets/owner-avatar.jpg" alt="Account owner avatar" class="avatar" />
+                <div>
+                  <h3 id="profile-display-name">Owner</h3>
+                  <small id="profile-display-email" class="muted"></small>
+                </div>
+              </div>
+              <form id="profile-form" class="form">
+                <label class="field">
+                  <span>Full Name *</span>
+                  <input id="prof-name" type="text" required />
+                </label>
+                <label class="field">
+                  <span>Owner Phone Number</span>
+                  <input id="prof-phone" type="tel" placeholder="+234 ..." />
+                </label>
+                <label class="field">
+                  <span>Emergency Contact Name</span>
+                  <input id="prof-em-name" type="text" placeholder="Trusted family member or friend" />
+                </label>
+                <label class="field">
+                  <span>Emergency Contact Phone (WhatsApp)</span>
+                  <input id="prof-em-phone" type="tel" placeholder="+234 ..." />
+                </label>
+                <label class="checkbox">
+                  <input id="prof-history-enabled" type="checkbox" />
+                  <span>Save verified GPS location history</span>
+                </label>
+                <label class="checkbox">
+                  <input id="prof-alerts-enabled" type="checkbox" />
+                  <span>Enable security alert feed</span>
+                </label>
+                <label class="checkbox">
+                  <input id="prof-lowbat-enabled" type="checkbox" />
+                  <span>Flag low-battery check-ins (&le; 20%)</span>
+                </label>
+                <button class="btn btn--primary" type="submit">Save Profile &amp; Settings</button>
+              </form>
+            </div>
+
+            <div class="stack">
+              <div class="card stack">
+                <h3>Private Owner Verification PIN</h3>
+                <p class="muted">Change your 4-digit Owner PIN used for sensitive device actions. There is no default PIN.</p>
+                <form id="pin-change-form" class="form">
+                  <label class="field">
+                    <span>Current 4-Digit PIN *</span>
+                    <input id="pin-current" type="password" inputmode="numeric" maxlength="4" required />
+                  </label>
+                  <label class="field">
+                    <span>New 4-Digit PIN *</span>
+                    <input id="pin-new" type="password" inputmode="numeric" maxlength="4" required />
+                  </label>
+                  <div id="pin-change-error" class="alert-box alert-box--error hidden" role="alert"></div>
+                  <button class="btn btn--outline" type="submit">Update Owner PIN</button>
+                </form>
+              </div>
+
+              <div class="card about-card">
+                <div class="logo-badge logo-badge--md">
+                  <img src="/assets/logo-samfund.png" alt="SAMFUND GADGETS official logo" />
+                </div>
+                <div>
+                  <h3>SAMFUND PHONE GUARD</h3>
+                  <p class="emerald-text">Owned &amp; Operated by SAMFUND GADGETS</p>
+                  <p class="muted">Progressive Web App v1.0 · HTTPS required for GPS/PWA when deployed · Real GPS only · Native Android project preserved separately.</p>
+                </div>
+              </div>
+
+              <button id="profile-logout-btn" class="btn btn--danger-outline btn--block" type="button">Sign Out</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Mobile Bottom Navigation -->
+      <nav class="bottom-nav" aria-label="Mobile navigation">
+        <button class="bottom-nav__btn active" data-route="dashboard" type="button">Home</button>
+        <button class="bottom-nav__btn" data-route="locate" type="button">Locate</button>
+        <button class="bottom-nav__btn" data-route="devices" type="button">Devices</button>
+        <button class="bottom-nav__btn" data-route="history" type="button">History</button>
+        <button class="bottom-nav__btn" data-route="alerts" type="button">Alerts</button>
+        <button class="bottom-nav__btn" data-route="profile" type="button">Profile</button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Owner PIN Verification Modal -->
+  <div id="pin-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pin-modal-title">
+    <div class="card modal__card">
+      <h3 id="pin-modal-title">Owner Verification Required</h3>
+      <p id="pin-modal-desc" class="muted">Enter your private 4-digit Owner PIN to authorize this action.</p>
+      <form id="pin-modal-form" class="form">
+        <label class="field">
+          <span>4-Digit Owner PIN</span>
+          <input id="pin-modal-input" type="password" inputmode="numeric" maxlength="4" placeholder="••••" required />
+        </label>
+        <div id="pin-modal-error" class="alert-box alert-box--error hidden" role="alert"></div>
+        <div class="action-row">
+          <button id="pin-modal-cancel" class="btn btn--ghost" type="button">Cancel</button>
+          <button class="btn btn--primary" type="submit">Verify &amp; Continue</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Report Stolen Modal -->
+  <div id="stolen-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="stolen-modal-title">
+    <div class="card modal__card">
+      <h3 id="stolen-modal-title">Report Device Stolen</h3>
+      <p class="muted">This flags the selected device as Stolen, queues a lock request, and generates a shareable recovery case reference.</p>
+      <form id="stolen-form" class="form">
+        <label class="field">
+          <span>Incident Date</span>
+          <input id="stolen-date" type="date" />
+        </label>
+        <label class="field">
+          <span>Last Seen Area / Coordinates</span>
+          <input id="stolen-area" type="text" placeholder="Auto-filled from real GPS if available" />
+        </label>
+        <label class="field">
+          <span>Police Report Number (Optional)</span>
+          <input id="stolen-police" type="text" placeholder="Optional reference" />
+        </label>
+        <label class="field">
+          <span>Emergency Contact Phone *</span>
+          <input id="stolen-phone" type="tel" required placeholder="+234 ..." />
+        </label>
+        <label class="field">
+          <span>Additional Details</span>
+          <textarea id="stolen-details" rows="2" placeholder="Case color, last known circumstances..."></textarea>
+        </label>
+        <label class="field">
+          <span>4-Digit Owner PIN *</span>
+          <input id="stolen-pin" type="password" inputmode="numeric" maxlength="4" required placeholder="••••" />
+        </label>
+        <div id="stolen-error" class="alert-box alert-box--error hidden" role="alert"></div>
+        <div class="action-row">
+          <button id="stolen-cancel" class="btn btn--ghost" type="button">Cancel</button>
+          <button class="btn btn--danger" type="submit">File Stolen Report</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- iOS PWA Install Guide Modal -->
+  <div id="ios-install-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="ios-install-title">
+    <div class="card modal__card">
+      <h3 id="ios-install-title">Install on Home Screen</h3>
+      <p class="muted">To install <strong>SAMFUND PHONE GUARD</strong> as a standalone app on iPhone/iPad Safari:</p>
+      <ol class="install-steps">
+        <li>Tap the <strong>Share</strong> button in Safari.</li>
+        <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+        <li>Tap <strong>Add</strong> to launch with the official SAMFUND GADGETS icon.</li>
+      </ol>
+      <button id="ios-install-close" class="btn btn--primary btn--block" type="button">Got It</button>
+    </div>
+  </div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

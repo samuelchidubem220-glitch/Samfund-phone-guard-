@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">SAMFUND PHONE GUARD</string>
+    <string name="brand_owner">SAMFUND GADGETS</string>
+    <string name="brand_powered_by">Owned by SAMFUND GADGETS</string>
+    <string name="tagline">Consent-Based Device Protection</string>
+    <string name="powered_on_notice">Device tracking only works while the phone is powered on, connected to the internet, and has location permission enabled.</string>
+    <string name="owner_verification_title">Verify Device Owner</string>
+    <string name="owner_verification_subtitle">Enter your 4-digit SAMFUND PHONE GUARD security PIN to authorize this sensitive action.</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_locate">Locate</string>
+    <string name="nav_history">History</string>
+    <string name="nav_alerts">Alerts</string>
+    <string name="nav_profile">Profile</string>
+</resources>
